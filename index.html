@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Портфолио Full-stack разработчика. React, Next.js, NestJS, Node.js, PostgreSQL, TypeScript, GraphQL, WebSocket." />
+  <title>developer-portfolio</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+      --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
+      --space-12:3rem;--space-16:4rem;
+      --color-bg:#f6f5f0;
+      --color-surface:#fafaf7;
+      --color-surface-2:#eeeae3;
+      --color-border:rgba(38,35,29,0.10);
+      --color-text:#22201a;
+      --color-text-muted:#68655d;
+      --color-text-faint:#b0aa9e;
+      --color-primary:#0c6b6e;
+      --color-primary-hover:#0a5457;
+      --color-primary-soft:#d5e5e3;
+      --color-orange:#c25e00;
+      --color-orange-soft:#f5e4cf;
+      --shadow-sm:0 1px 3px rgba(30,27,22,0.07);
+      --shadow-md:0 10px 32px rgba(30,27,22,0.10);
+      --shadow-lg:0 20px 48px rgba(30,27,22,0.13);
+      --radius-sm:.5rem;--radius-md:.875rem;--radius-lg:1.25rem;--radius-full:9999px;
+      --font-body:'Satoshi',Inter,sans-serif;
+      --font-display:'Zodiak',Georgia,serif;
+      --content:1120px;
+      --transition:180ms cubic-bezier(.16,1,.3,1);
+    }
+    [data-theme="dark"] {
+      --color-bg:#141210;--color-surface:#1b1916;--color-surface-2:#242119;
+      --color-border:rgba(255,255,255,0.08);
+      --color-text:#eae5da;--color-text-muted:#b0a99d;--color-text-faint:#706a61;
+      --color-primary:#5ba8ae;--color-primary-hover:#7bbfc4;--color-primary-soft:#1d3537;
+      --color-orange:#e8853a;--color-orange-soft:#3a2510;
+      --shadow-sm:0 1px 3px rgba(0,0,0,0.25);--shadow-md:0 10px 32px rgba(0,0,0,0.32);--shadow-lg:0 20px 48px rgba(0,0,0,0.4);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-font-smoothing:antialiased;}
+    body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.65;color:var(--color-text);
+      background:radial-gradient(ellipse 60% 40% at 90% -5%,color-mix(in srgb,var(--color-primary) 12%,transparent) 0%,transparent 70%),var(--color-bg);}
+    a{color:inherit;text-decoration:none;}
+    img{max-width:100%;display:block;height:auto;}
+    button{font:inherit;cursor:pointer;background:none;border:none;}
+    h1,h2,h3{line-height:1.08;}
+    p{max-width:68ch;}
+    .container{width:min(calc(100% - 2rem),var(--content));margin-inline:auto;}
+    .skip-link{position:absolute;left:-9999px;}
+    .skip-link:focus{left:1rem;top:1rem;z-index:999;background:var(--color-primary);color:#fff;padding:.75rem 1rem;border-radius:var(--radius-sm);}
+
+    /* ── HEADER ── */
+    .site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px) saturate(160%);
+      background:color-mix(in srgb,var(--color-bg) 80%,transparent);border-bottom:1px solid var(--color-border);}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) 0;}
+    .brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:var(--text-sm);}
+    .brand svg{width:30px;height:30px;flex-shrink:0;}
+    nav{display:flex;gap:.25rem;flex-wrap:wrap;}
+    nav a{color:var(--color-text-muted);font-size:var(--text-sm);padding:.45rem .7rem;border-radius:var(--radius-sm);
+      transition:color var(--transition),background var(--transition);}
+    nav a:hover{color:var(--color-text);background:color-mix(in srgb,var(--color-text) 6%,transparent);}
+    .theme-toggle{width:40px;height:40px;border-radius:var(--radius-full);
+      border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-muted);
+      transition:color var(--transition),background var(--transition);}
+    .theme-toggle:hover{background:var(--color-surface-2);color:var(--color-text);}
+
+    /* ── HERO ── */
+    section{padding:clamp(3.5rem,6vw,7rem) 0;}
+    .hero{padding-top:clamp(4.5rem,9vw,9rem);}
+    .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,4vw,4.5rem);align-items:start;}
+    .eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:var(--radius-full);
+      background:var(--color-primary-soft);color:var(--color-primary);font-size:var(--text-sm);font-weight:500;margin-bottom:var(--space-5);}
+    h1{font-family:var(--font-display);font-size:var(--text-2xl);max-width:14ch;margin-bottom:var(--space-5);}
+    .lead{color:var(--color-text-muted);margin-bottom:var(--space-8);}
+    .cta-row{display:flex;flex-wrap:wrap;gap:.85rem;}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.3rem;border-radius:var(--radius-full);
+      font-size:var(--text-sm);font-weight:500;min-height:44px;border:1px solid var(--color-border);
+      transition:background var(--transition),color var(--transition),box-shadow var(--transition);}
+    .btn-primary{background:var(--color-primary);color:#fff;border-color:transparent;}
+    .btn-primary:hover{background:var(--color-primary-hover);box-shadow:0 4px 16px color-mix(in srgb,var(--color-primary) 35%,transparent);}
+    .btn-ghost{background:var(--color-surface);}
+    .btn-ghost:hover{background:var(--color-surface-2);}
+    .hero-panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);
+      padding:var(--space-6);box-shadow:var(--shadow-sm);}
+    .panel-label{font-size:var(--text-xs);color:var(--color-text-faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--space-4);}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-top:var(--space-5);
+      border-top:1px solid var(--color-border);padding-top:var(--space-5);}
+    .stat strong{display:block;font-size:var(--text-lg);font-family:var(--font-display);}
+    .stat span{color:var(--color-text-muted);font-size:var(--text-xs);}
+    .location-row{display:flex;align-items:center;gap:.4rem;color:var(--color-text-muted);font-size:var(--text-sm);margin-top:var(--space-4);}
+    .location-row svg{width:14px;height:14px;color:var(--color-primary);}
+
+    /* ── SECTION HEAD ── */
+    .section-head{margin-bottom:var(--space-8);}
+    h2{font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-3);}
+    .section-head p{color:var(--color-text-muted);max-width:62ch;}
+
+    /* ═══════════════════════════════════════
+       PROJECT GROUPS — новая структура
+    ═══════════════════════════════════════ */
+
+    /* Группа (система из нескольких репо) */
+    .project-group{margin-bottom:var(--space-10);}
+    .project-group:last-child{margin-bottom:0;}
+
+    .group-header{display:flex;align-items:flex-start;gap:var(--space-4);
+      padding:var(--space-5) var(--space-6);
+      background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg) var(--radius-lg) 0 0;border-bottom:none;
+      box-shadow:var(--shadow-sm);}
+    .group-icon{width:46px;height:46px;border-radius:var(--radius-md);flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;}
+    .group-icon.teal{background:var(--color-primary-soft);}
+    .group-icon.teal svg{color:var(--color-primary);}
+    .group-icon.orange{background:var(--color-orange-soft);}
+    .group-icon.orange svg{color:var(--color-orange);}
+    .group-icon svg{width:22px;height:22px;}
+    .group-meta{flex:1;}
+    .group-title{font-family:var(--font-display);font-size:var(--text-lg);margin-bottom:.3rem;}
+    .group-subtitle{color:var(--color-text-muted);font-size:var(--text-sm);max-width:72ch;}
+    .group-badge{font-size:var(--text-xs);padding:.35rem .75rem;border-radius:var(--radius-full);
+      border:1px solid var(--color-border);background:var(--color-surface-2);
+      color:var(--color-text-muted);white-space:nowrap;align-self:flex-start;}
+
+    /* Карточки внутри группы */
+    .group-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:0;
+      border:1px solid var(--color-border);border-radius:0 0 var(--radius-lg) var(--radius-lg);
+      overflow:hidden;box-shadow:var(--shadow-sm);}
+    .group-cards.three{grid-template-columns:repeat(3,1fr);}
+
+    .repo-card{background:var(--color-surface);padding:var(--space-5);
+      border-right:1px solid var(--color-border);display:flex;flex-direction:column;gap:var(--space-4);}
+    .repo-card:last-child{border-right:none;}
+
+    /* разделитель между первым и вторым рядом */
+    .group-cards.three .repo-card:nth-child(n+4){border-top:1px solid var(--color-border);}
+    .group-cards .repo-card:first-child{border-top:1px solid var(--color-border);}
+
+    .repo-role{display:inline-flex;align-items:center;gap:.35rem;
+      font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.07em;
+      margin-bottom:.1rem;}
+    .role-backend{color:var(--color-primary);}
+    .role-frontend{color:var(--color-orange);}
+    .role-solo{color:var(--color-text-muted);}
+    .repo-role svg{width:12px;height:12px;}
+
+    .repo-name{font-weight:700;font-size:var(--text-base);margin-bottom:.35rem;}
+    .repo-desc{color:var(--color-text-muted);font-size:var(--text-sm);}
+    .pill-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;}
+    .pill{font-size:var(--text-xs);padding:.3rem .65rem;border-radius:var(--radius-full);
+      background:var(--color-surface-2);color:var(--color-text-muted);border:1px solid var(--color-border);}
+    .pill-teal{background:var(--color-primary-soft);color:var(--color-primary);border-color:transparent;}
+    .pill-orange{background:var(--color-orange-soft);color:var(--color-orange);border-color:transparent;}
+
+    .card-insight{font-size:var(--text-sm);color:var(--color-text-muted);padding:var(--space-3) var(--space-4);
+      background:color-mix(in srgb,var(--color-primary) 5%,var(--color-surface));
+      border-radius:var(--radius-md);border-left:2px solid var(--color-primary);line-height:1.5;}
+    .card-insight.orange{background:color-mix(in srgb,var(--color-orange) 6%,var(--color-surface));
+      border-left-color:var(--color-orange);}
+
+    .repo-link{display:inline-flex;align-items:center;gap:.35rem;color:var(--color-primary);
+      font-size:var(--text-sm);font-weight:500;margin-top:auto;
+      transition:color var(--transition);}
+    .repo-link:hover{color:var(--color-primary-hover);}
+    .repo-link.orange{color:var(--color-orange);}
+    .repo-link svg{width:14px;height:14px;}
+
+    /* Одиночный проект без группы */
+    .solo-card{background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:var(--space-6);
+      box-shadow:var(--shadow-sm);display:grid;grid-template-columns:1fr auto;gap:var(--space-6);}
+    .solo-body{display:flex;flex-direction:column;gap:var(--space-4);}
+    .solo-aside{display:flex;flex-direction:column;gap:var(--space-4);min-width:200px;align-items:flex-end;}
+
+    /* ── IMPACT ── */
+    .impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);}
+    .impact-items{display:grid;gap:var(--space-4);}
+    .impact-item{background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-sm);}
+    .impact-item strong{display:flex;align-items:center;gap:.6rem;margin-bottom:var(--space-2);font-weight:700;}
+    .impact-item strong svg{width:16px;height:16px;color:var(--color-primary);}
+    .impact-item p{color:var(--color-text-muted);font-size:var(--text-sm);}
+    .impact-panel{background:var(--color-primary);color:#fff;border-radius:var(--radius-lg);
+      padding:var(--space-8);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-8);}
+    .impact-panel h3{font-family:var(--font-display);font-size:var(--text-xl);color:#fff;}
+    .impact-panel p{color:rgba(255,255,255,.78);font-size:var(--text-sm);}
+    .impact-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-5);}
+    .impact-num strong{display:block;font-size:var(--text-2xl);font-family:var(--font-display);line-height:1;color:#fff;}
+    .impact-num span{font-size:var(--text-sm);color:rgba(255,255,255,.75);}
+
+    /* ── STACK ── */
+    .stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-5);}
+    .stack-group{background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:var(--space-5);}
+    .stack-group-title{font-size:var(--text-xs);font-weight:700;text-transform:uppercase;
+      letter-spacing:.08em;color:var(--color-text-faint);margin-bottom:var(--space-4);}
+    .stack-pills{display:flex;flex-wrap:wrap;gap:.5rem;}
+    .stack-pill{font-size:var(--text-sm);padding:.45rem .9rem;border-radius:var(--radius-full);
+      background:var(--color-surface-2);border:1px solid var(--color-border);}
+
+    /* ── ABOUT ── */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);}
+    .about-card{background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:var(--space-6);}
+    .about-card h3{font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-3);}
+    .about-card p{color:var(--color-text-muted);font-size:var(--text-sm);}
+
+    /* ── CONTACT ── */
+    .contact-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--space-5);}
+    .contact-main{background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:var(--space-8);}
+    .contact-main h3{font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-3);}
+    .contact-main p{color:var(--color-text-muted);margin-bottom:var(--space-6);}
+    .contact-links{display:grid;gap:var(--space-3);}
+    .contact-link{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4);
+      border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-bg);
+      transition:background var(--transition),box-shadow var(--transition);}
+    .contact-link:hover{background:var(--color-surface-2);box-shadow:var(--shadow-sm);}
+    .contact-link-icon{width:38px;height:38px;border-radius:var(--radius-md);
+      background:var(--color-primary-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .contact-link-icon svg{width:18px;height:18px;color:var(--color-primary);}
+    .contact-link-text strong{display:block;font-size:var(--text-sm);font-weight:600;}
+    .contact-link-text span{font-size:var(--text-xs);color:var(--color-text-muted);}
+    .contact-side{display:grid;gap:var(--space-4);align-content:start;}
+    .contact-note{background:var(--color-surface);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:var(--space-5);}
+    .contact-note h4{font-weight:700;margin-bottom:var(--space-2);}
+    .contact-note p{color:var(--color-text-muted);font-size:var(--text-sm);}
+    .open-badge{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .9rem;
+      border-radius:var(--radius-full);background:color-mix(in srgb,#43c08c 12%,transparent);
+      color:#1b8b5c;font-size:var(--text-sm);font-weight:600;}
+    [data-theme="dark"] .open-badge{color:#5fcfa0;}
+    .open-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;}
+
+    /* ── FOOTER ── */
+    footer{padding:0 0 var(--space-8);color:var(--color-text-faint);font-size:var(--text-xs);}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);
+      border-top:1px solid var(--color-border);padding-top:var(--space-6);}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .hero-grid,.impact-grid,.about-grid,.contact-wrap,.stack-grid{grid-template-columns:1fr;}
+      .group-cards,.group-cards.three{grid-template-columns:1fr;}
+      .repo-card{border-right:none;border-top:1px solid var(--color-border);}
+      .repo-card:first-child{border-top:none;}
+      .solo-card{grid-template-columns:1fr;}
+      .solo-aside{align-items:flex-start;}
+    }
+    @media(max-width:620px){
+      .header-inner{flex-wrap:wrap;}
+      .stats{grid-template-columns:repeat(2,1fr);}
+      .impact-nums{grid-template-columns:repeat(2,1fr);}
+      .group-header{flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="На главную">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="5" y="5" width="38" height="38" rx="11" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M16 32V16h10c5 0 8 2.8 8 7.2C34 27.8 31 31 26 31H20v1H16zm4.2-3.8h5c2.4 0 3.8-1.3 3.8-4s-1.4-4-3.8-4h-5v8Z" fill="currentColor"/>
+      </svg>
+      <span>Beavulf.dev</span>
+    </a>
+    <nav aria-label="Навигация">
+      <a href="#projects">Проекты</a>
+      <a href="#impact">Опыт</a>
+      <a href="#stack">Стек</a>
+      <a href="#about">Обо&nbsp;мне</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button class="theme-toggle" data-theme-toggle aria-label="Сменить тему">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero container" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>
+          Full-stack Developer · Минск
+        </div>
+        <h1>Создаю веб-инструменты, которые реально работают.</h1>
+        <p class="lead">Разрабатываю full-stack приложения от идеи до деплоя. Специализируюсь на React / Next.js / NestJS с упором на надёжную архитектуру и практическую пользу. За плечами — внутренние корпоративные продукты, которыми каждый день пользуются люди.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            Смотреть проекты
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Beavulf" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="#contact">Контакты</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Краткая сводка">
+        <div class="panel-label">Фокус разработки</div>
+        <p style="margin-bottom:var(--space-4);">Корпоративные инструменты, автоматизация ручных процессов, full-stack приложения с GraphQL / REST API, интеграция с Active Directory и внешними сервисами.</p>
+        <div class="stats">
+          <div class="stat"><strong>3</strong><span>продукта с нуля</span></div>
+          <div class="stat"><strong>2</strong><span>активно в работе</span></div>
+          <div class="stat"><strong>−50%</strong><span>ручных задач</span></div>
+        </div>
+        <div class="location-row">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Минск, Беларусь · Открыт к предложениям
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECTS ═══ -->
+  <section class="container" id="projects">
+    <div class="section-head">
+      <h2>Проекты</h2>
+      <p>Реальные кейсы из практики, сгруппированные по системам. Каждая система — отдельный backend и frontend-репозиторий, написанные с нуля.</p>
+    </div>
+
+    <!-- ── СИСТЕМА 1: AD Scheduler ── -->
+    <div class="project-group">
+      <div class="group-header">
+        <div class="group-icon teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="group-meta">
+          <div class="group-title">AD Scheduler — автоматизация управления аккаунтами</div>
+          <div class="group-subtitle">Система для временного включения/отключения учётных записей Active Directory по расписанию (отпуск, командировка, стажировка). Production-статус, развёрнута на Windows Server.</div>
+        </div>
+        <span class="group-badge">Production</span>
+      </div>
+      <div class="group-cards">
+        <!-- Backend -->
+        <article class="repo-card">
+          <div>
+            <div class="repo-role role-backend">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Backend
+            </div>
+            <div class="repo-name">ScheduleADBlocker</div>
+            <p class="repo-desc">Production-ready NestJS-сервис. GraphQL API, cron-оркестратор задач, интеграция с AD через LDAP, транзакции Prisma, архивирование выполненных задач, RBAC, winston-логирование с ротацией.</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill pill-teal">NestJS</span>
+            <span class="pill pill-teal">TypeScript</span>
+            <span class="pill pill-teal">GraphQL</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">Prisma ORM</span>
+            <span class="pill">LDAP / AD</span>
+            <span class="pill">JWT + Refresh</span>
+            <span class="pill">Cron Scheduler</span>
+            <span class="pill">Winston</span>
+          </div>
+          <div class="card-insight">Anti-overlap cron-логика исключает конфликтующие задачи. Уже развёрнут на Windows Server — в README полная инструкция по деплою.</div>
+          <a class="repo-link" href="https://github.com/Beavulf/ScheduleADBlocker" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            Открыть репозиторий
+          </a>
+        </article>
+        <!-- Frontend -->
+        <article class="repo-card">
+          <div>
+            <div class="repo-role role-frontend">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Frontend — клиент к ScheduleADBlocker
+            </div>
+            <div class="repo-name">WEB AD Tools</div>
+            <p class="repo-desc">React SPA для администраторов. Поиск пользователей в AD, создание плановых и разовых расписаний, отзыв задач, архив с фильтрацией и графиками. Общается с backend исключительно через GraphQL.</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill pill-orange">React 18</span>
+            <span class="pill pill-orange">TypeScript</span>
+            <span class="pill">Vite</span>
+            <span class="pill">Ant Design</span>
+            <span class="pill">Apollo Client</span>
+            <span class="pill">GraphQL</span>
+            <span class="pill">styled-components</span>
+            <span class="pill">JWT Auth</span>
+          </div>
+          <div class="card-insight orange">Авторизация через доменный логин/пароль → LDAP → JWT. Приватные маршруты, кастомные анимированные компоненты на странице входа.</div>
+          <a class="repo-link orange" href="https://github.com/Beavulf/web-adtools" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            Открыть репозиторий
+          </a>
+        </article>
+      </div>
+    </div>
+
+    <!-- ── СИСТЕМА 2: RegAD ── -->
+    <div class="project-group">
+      <div class="group-header">
+        <div class="group-icon teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="group-meta">
+          <div class="group-title">RegAD — реестр кадров и аудит Active Directory</div>
+          <div class="group-subtitle">Корпоративная система учёта сотрудников, приказов, доступов и изменений в AD. Изменения в MongoDB транслируются всем клиентам в реальном времени через Change Streams.</div>
+        </div>
+        <span class="group-badge">Production</span>
+      </div>
+      <div class="group-cards">
+        <article class="repo-card">
+          <div>
+            <div class="repo-role role-backend">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Backend
+            </div>
+            <div class="repo-name">RegeditADServer</div>
+            <p class="repo-desc">Node.js / Express backend с REST API и WebSocket. Учёт сотрудников, отделов, должностей, приказов (приём/перевод/увольнение), контрактов, тикетов обратной связи. Синхронизация данных из MS SQL Server в MongoDB по расписанию.</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill pill-teal">Node.js</span>
+            <span class="pill pill-teal">Express</span>
+            <span class="pill pill-teal">WebSocket</span>
+            <span class="pill">MongoDB / Mongoose</span>
+            <span class="pill">MS SQL Server</span>
+            <span class="pill">Change Streams</span>
+            <span class="pill">JWT + RBAC</span>
+            <span class="pill">Multer</span>
+            <span class="pill">Winston</span>
+          </div>
+          <div class="card-insight">MongoDB Change Streams → broadcast всем WS-клиентам без polling. RBAC admin/manager. Периодическая синхронизация SQL → Mongo с настраиваемым интервалом.</div>
+          <a class="repo-link" href="https://github.com/Beavulf/RegeditADServer" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            Открыть репозиторий
+          </a>
+        </article>
+
+        <article class="repo-card">
+          <div>
+            <div class="repo-role role-frontend">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Frontend — клиент к RegeditADServer
+            </div>
+            <div class="repo-name">RegeditAD</div>
+            <p class="repo-desc">React-приложение для управления кадровым реестром. Работает поверх WebSocket и REST API сервера. Показывает актуальные данные в реальном времени — изменения любого клиента сразу появляются у всех без перезагрузки.</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill pill-orange">React</span>
+            <span class="pill pill-orange">JavaScript</span>
+            <span class="pill">WebSocket</span>
+            <span class="pill">REST API</span>
+            <span class="pill">JWT</span>
+          </div>
+          <div class="card-insight orange">Всё взаимодействие через WebSocket с RBAC на стороне сервера. UI обновляется мгновенно при изменениях через Change Streams.</div>
+          <a class="repo-link orange" href="https://github.com/Beavulf/RegeditAD" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            Открыть репозиторий
+          </a>
+        </article>
+      </div>
+    </div>
+
+    <!-- ── ОТДЕЛЬНЫЙ ПРОЕКТ: LLM Chat ── -->
+    <div class="project-group">
+      <div class="group-header" style="border-radius:var(--radius-lg) var(--radius-lg) 0 0;">
+        <div class="group-icon orange" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="group-meta">
+          <div class="group-title">Beavulf Chat — LLM-чат с real-time синхронизацией</div>
+          <div class="group-subtitle">Next.js приложение с интеграцией нескольких LLM через единый API. Поддержка контекста, история чатов, переключение моделей, real-time обновления между вкладками. Отдельный backend не требуется.</div>
+        </div>
+        <span class="group-badge">Pet-project</span>
+      </div>
+      <div style="padding:var(--space-6);background:var(--color-surface);border-radius:0 0 var(--radius-lg) var(--radius-lg);border:1px solid var(--color-border);border-top:none;">
+        <article class="project-card" style="border:none;box-shadow:none;padding:0;background:transparent;">
+          <div class="card-top">
+            <div>
+              <span class="card-role" style="background:color-mix(in oklch,var(--color-orange) 12%,var(--color-surface));color:var(--color-orange);">Next.js · TypeScript · Tailwind · Supabase</span>
+              <h3 class="card-title">beavulf-chat</h3>
+            </div>
+          </div>
+          <p class="card-desc">Чат-интерфейс с поддержкой нескольких LLM-провайдеров. Real-time синхронизация списка чатов и сообщений между разными вкладками. История сохраняется в Supabase, аутентификация через Supabase Auth. Деплой на Vercel.</p>
+          <div class="card-tech">
+            <span>Next.js 14</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>LLM API</span><span>Real-time</span>
+          </div>
+          <div style="display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-5);">
+            <a href="https://beavulf-chat.vercel.app/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:var(--space-2) var(--space-4);background:var(--color-primary);color:#fff;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:600;text-decoration:none;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live Demo
+            </a>
+            <a href="https://github.com/Beavulf/beavulf-chat" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:var(--space-2) var(--space-4);background:var(--color-surface-offset);color:var(--color-text);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:600;text-decoration:none;border:1px solid var(--color-border);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.loom.com/share/ba6148597b334c81bb06f3031b934637" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:var(--space-2) var(--space-4);background:var(--color-surface-offset);color:var(--color-text);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:600;text-decoration:none;border:1px solid var(--color-border);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+              Видеодемонстрация
+            </a>
+            <a href="https://www.loom.com/share/b2919232a6994886802f4ec60fa4532c" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:var(--space-2) var(--space-4);background:var(--color-surface-offset);color:var(--color-text);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:600;text-decoration:none;border:1px solid var(--color-border);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Real-time демонстрация
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- IMPACT -->
+  <section class="container" id="impact">
+    <div class="section-head">
+      <h2>Опыт и результат</h2>
+      <p>Все проекты — решения реальных задач, которые используют каждый день.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-items">
+        <article class="impact-item">
+          <strong>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Разработка с нуля
+          </strong>
+          <p>Каждый продукт проектировал сам: архитектура, база данных, API, интерфейс, деплой и документация. Без готовых шаблонов и наставников рядом.</p>
+        </article>
+        <article class="impact-item">
+          <strong>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Реальная автоматизация
+          </strong>
+          <p>AD Scheduler избавил команду от ежедневного ручного мониторинга Excel-таблиц и операций в AD. Сэкономлено ~3 часа в день на отдел.</p>
+        </article>
+        <article class="impact-item">
+          <strong>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Enterprise-уровень
+          </strong>
+          <p>LDAP-интеграция, RBAC, WebSocket real-time, Change Streams, cron-оркестрация, JWT с refresh-tokens, winston-логирование, деплой на Windows Server — всё в боевой среде.</p>
+        </article>
+      </div>
+      <div class="impact-panel">
+        <div>
+          <h3>Ключевые цифры</h3>
+          <p>Показатели, которые отличают portfolio-проект от реально используемого инструмента.</p>
+        </div>
+        <div class="impact-nums">
+          <div class="impact-num"><strong>4</strong><span>репозитория<br>с нуля</span></div>
+          <div class="impact-num"><strong>2</strong><span>системы<br>в production</span></div>
+          <div class="impact-num"><strong>150+</strong><span>учётных записей<br>под управлением</span></div>
+          <div class="impact-num"><strong>~3ч/д</strong><span>сэкономлено<br>ручного труда</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="container" id="stack">
+    <div class="section-head">
+      <h2>Технологии</h2>
+      <p>Стек сформирован практикой. Всё перечисленное применено в реальных проектах.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-group">
+        <div class="stack-group-title">Frontend</div>
+        <div class="stack-pills">
+          <span class="stack-pill">React 18</span>
+          <span class="stack-pill">Next.js</span>
+          <span class="stack-pill">TypeScript</span>
+          <span class="stack-pill">Vite</span>
+          <span class="stack-pill">Ant Design</span>
+          <span class="stack-pill">Apollo Client</span>
+          <span class="stack-pill">styled-components</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-group-title">Backend</div>
+        <div class="stack-pills">
+          <span class="stack-pill">NestJS</span>
+          <span class="stack-pill">Node.js / Express</span>
+          <span class="stack-pill">GraphQL</span>
+          <span class="stack-pill">REST API</span>
+          <span class="stack-pill">WebSocket</span>
+          <span class="stack-pill">Cron / Scheduler</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-group-title">Базы данных</div>
+        <div class="stack-pills">
+          <span class="stack-pill">PostgreSQL</span>
+          <span class="stack-pill">MongoDB</span>
+          <span class="stack-pill">MS SQL Server</span>
+          <span class="stack-pill">Prisma ORM</span>
+          <span class="stack-pill">Mongoose</span>
+          <span class="stack-pill">Supabase</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-group-title">Инфраструктура и безопасность</div>
+        <div class="stack-pills">
+          <span class="stack-pill">JWT / Refresh Tokens</span>
+          <span class="stack-pill">LDAP / Active Directory</span>
+          <span class="stack-pill">RBAC</span>
+          <span class="stack-pill">Winston</span>
+          <span class="stack-pill">Git / GitHub</span>
+          <span class="stack-pill">Vercel / GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="container" id="about">
+    <div class="section-head">
+      <h2>Обо мне</h2>
+      <p>Full-stack разработчик из Минска. Перехожу из государственного сектора (ИБ) в частную разработку.</p>
+    </div>
+    <div class="about-grid">
+      <article class="about-card">
+        <h3>Подход к работе</h3>
+        <p>Мне важно понять задачу целиком, а не просто написать код. Каждый из моих проектов начинался с реальной боли пользователя — и заканчивался инструментом, которым люди пользуются каждый день. Архитектура, читаемость кода и документация для меня так же важны, как и конечный результат.</p>
+      </article>
+      <article class="about-card">
+        <h3>Чем занимался</h3>
+        <p>Работал в отделе информационной безопасности. За это время самостоятельно разработал несколько внутренних продуктов, автоматизирующих процессы управления учётными записями AD. Изучал каждый новый стек по ходу дела — без курсов и готовых руководств.</p>
+      </article>
+      <article class="about-card">
+        <h3>Что ищу</h3>
+        <p>Позицию full-stack или backend-разработчика в команде, где важны качество кода, реальные задачи и возможность расти. Открыт к офису в Минске и удалённой работе. Интересуют проекты с нетривиальной бизнес-логикой.</p>
+      </article>
+      <article class="about-card">
+        <h3>Дополнительно</h3>
+        <p>Интересуюсь разработкой игр на Godot, изучаю Unreal Engine 5. Слежу за трендами в AI-интеграции и LLM-инструментах. Активно использую Cursor и AI-ассистентов как часть рабочего процесса, а не как замену понимания.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="container" id="contact">
+    <div class="section-head">
+      <h2>Контакты</h2>
+      <p>Открыт к предложениям, вопросам по проектам и новым возможностям.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-main">
+        <h3>Связаться</h3>
+        <p>Лучший способ — написать напрямую. Отвечаю быстро.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://github.com/Beavulf" target="_blank" rel="noopener noreferrer">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </div>
+            <div class="contact-link-text"><strong>GitHub</strong><span>github.com/Beavulf</span></div>
+          </a>
+          <a class="contact-link" href="mailto:worldofpolotsk@gmail.com">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-link-text"><strong>Email</strong><span>worldofpolotsk@gmail.com</span></div>
+          </a>
+          <a class="contact-link" href="https://t.me/bashiKage" target="_blank" rel="noopener noreferrer">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.46.7-.92.44l-2.6-1.92-1.26 1.2c-.14.14-.26.26-.52.26l.18-2.58 4.72-4.26c.2-.18-.04-.28-.32-.1L7.96 14.78l-2.52-.8c-.55-.17-.56-.55.12-.82l9.84-3.8c.46-.18.86.1.24.64z"/></svg>
+            </div>
+            <div class="contact-link-text"><strong>Telegram</strong><span>@bashiKage</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-side">
+        <div class="contact-note">
+          <div class="open-badge">Открыт к предложениям</div>
+          <h4 style="margin-top:var(--space-4);">Ищу позицию</h4>
+          <p>Full-stack или backend developer. Минск / Удалёнка. Готов к собеседованию.</p>
+        </div>
+        <div class="contact-note">
+          <h4>Резюме</h4>
+          <p>Полное резюме с деталями по проектам и опыту. <a href="https://rabota.by/resume/d9398725ff05624a5a0039ed1f3045345a6973" style="color:var(--color-primary);font-weight:500;">rabota.by / hh.ru</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <div class="footer-inner">
+    <span>Beavulf · Full-stack Developer · Минск</span>
+    <a href="https://github.com/Beavulf" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary);">github.com/Beavulf</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const root=document.documentElement;
+  const btn=document.querySelector('[data-theme-toggle]');
+  const dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  if(btn){
+    btn.addEventListener('click',function(){
+      const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      btn.innerHTML=next==='dark'
+        ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+    });
+  }
+})();
+</script>
+</body>
+</html>
